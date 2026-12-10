@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ангийн цэвэр байдлын бүртгэл · V.TK117</title>
+  <link rel="stylesheet" href="styles2.css">
+</head>
+<body>
+  <a class="skip" href="#main">Агуулга руу очих</a>
+
+  <header class="top">
+    <h1>Ангийн цэвэр байдлын бүртгэл</h1>
+    <!-- Нэвтэрсний дараа л харагдана -->
+    <div class="who" id="who" hidden>
+      <span id="who-name"></span>
+      <span id="who-role" class="badge approved"></span>
+      <button type="button" id="logout" class="btn">Гарах</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ===== НЭВТРЭХ ХАРАГДАЦ ===== -->
+    <section id="view-login" aria-label="Нэвтрэх">
+      <form id="login-form" class="card login" novalidate>
+        <h2>Нэвтрэх</h2>
+        <p id="login-status" class="status" role="alert"></p>
+        <div class="field">
+          <label for="l-user">Хэрэглэгчийн нэр</label>
+          <input id="l-user" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" aria-describedby="e-username">
+          <p class="err" id="e-username"></p>
+        </div>
+        <div class="field">
+          <label for="l-pass">Нууц үг</label>
+          <div class="pw">
+            <input id="l-pass" name="password" type="password" autocomplete="current-password" maxlength="64" aria-describedby="e-password">
+            <button type="button" id="pw-toggle" class="btn" aria-controls="l-pass" aria-label="Нууц үгийг харах">Харах</button>
+          </div>
+          <p class="err" id="e-password"></p>
+        </div>
+        <label class="check"><input type="checkbox" name="remember"> Намайг сана (7 хоног)</label>
+        <button id="login-btn" class="btn primary" type="submit">Нэвтрэх</button>
+        <!-- Демо мэдээлэл: бодит системд устгана -->
+        <p class="hint">Демо: <code>student</code> / <code>Student#2026</code> · <code>teacher</code> / <code>Teacher#2026</code></p>
+      </form>
+    </section>
+
+    <!-- ===== СУРАГЧИЙН ХАРАГДАЦ ===== -->
+    <section id="view-student" aria-label="Жижүүр сурагчийн хэсэг" hidden>
+      <div class="card">
+        <h2>Өнөөдрийн жижүүр анги <span id="today" class="muted"></span></h2>
+        <ul id="duty" class="chips"></ul>
+      </div>
+
+      <form id="form" class="card" novalidate>
+        <h2>Цэвэрлэгээний зураг илгээх</h2>
+        <div class="field">
+          <label for="f-who">Жижүүрийн нэр</label>
+          <input id="f-who" name="who" type="text" maxlength="60" readonly aria-describedby="e-who">
+          <p class="err" id="e-who"></p>
+        </div>
+        <div class="field">
+          <label for="f-cls">Анги / бүлэг</label>
+          <select id="f-cls" name="cls" aria-describedby="e-cls"><option value="">— Сонгох —</option></select>
+          <p class="err" id="e-cls"></p>
+        </div>
+        <div class="field">
+          <label for="f-photo">Цэвэрлэсний дараах зураг</label>
+          <input id="f-photo" name="photo" type="file" accept="image/*" capture="environment" aria-describedby="h-photo e-photo">
+          <p class="hint" id="h-photo">Зураг дээр анги, нэр, цаг автоматаар тэмдэглэгдэнэ. Одоо авсан зураг оруулна уу.</p>
+          <p class="err" id="e-photo"></p>
+          <img id="preview" alt="Сонгосон зургийн урьдчилсан харагдац" hidden>
+        </div>
+        <button id="submit" class="btn primary" type="submit">Илгээх</button>
+      </form>
+
+      <div class="card">
+        <h2>Миний илгээсэн</h2>
+        <ul id="mine" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- ===== БАГШИЙН ХАРАГДАЦ ===== -->
+    <section id="view-teacher" aria-label="Жижүүр багшийн хэсэг" hidden>
+      <div id="stats" class="stats" aria-live="polite"></div>
+
+      <div class="card">
+        <h2>Шалгах хүлээгдэж буй</h2>
+        <ul id="pending" class="list"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Шалгалтын түүх</h2>
+        <div class="filters">
+          <label>Анги <select id="flt-cls"><option value="">Бүгд</option></select></label>
+          <label>Төлөв
+            <select id="flt-status">
+              <option value="">Бүгд</option>
+              <option value="approved">Зөвшөөрсөн</option>
+              <option value="returned">Буцаасан</option>
+            </select>
+          </label>
+        </div>
+        <ul id="history" class="list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Багшийн шалгалтын цонх (native dialog: фокус, Esc дэмжинэ) -->
+  <dialog id="review" aria-labelledby="rv-title">
+    <div class="dlg">
+      <h2 id="rv-title">Цэвэрлэгээг шалгах</h2>
+      <img id="rv-img" alt="">
+      <p id="rv-meta" class="muted"></p>
+      <fieldset id="rv-checks"><legend>Шалгах хуудас</legend></fieldset>
+      <div class="field">
+        <label for="rv-comment">Тайлбар (буцаах бол заавал)</label>
+        <textarea id="rv-comment" rows="3" maxlength="300"></textarea>
+      </div>
+      <p id="rv-err" class="err" role="alert"></p>
+      <div class="actions">
+        <button type="button" id="rv-ok" class="btn primary">Зөвшөөрөх</button>
+        <button type="button" id="rv-back" class="btn danger">Буцаах</button>
+        <button type="button" id="rv-close" class="btn">Хаах</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script2.js"></script>
+</body>
+</html>

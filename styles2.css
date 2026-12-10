@@ -1,0 +1,122 @@
+/* ===== Өнгө, хэмжээсийн хувьсагч (гэрэл/харанхуй горим) ===== */
+:root {
+  --bg: #f4f7f5; --card: #fff; --ink: #16221d; --muted: #566861; --line: #d6e0db;
+  --brand: #0b6e52; --brand-ink: #fff; --warn: #b42318; --wait: #8a5a00;
+  --r: 12px; --gap: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1714; --card: #17221e; --ink: #e8f1ed; --muted: #9bb0a7; --line: #2a3a34;
+    --brand: #3ccf9f; --brand-ink: #06251a; --warn: #ff8a7a; --wait: #e3b341;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1 { font-size: 1.25rem; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.muted { color: var(--muted); font-weight: 400; font-size: .9rem; }
+[hidden] { display: none !important; }
+
+/* Фокус бүх интерактив элемент дээр тод харагдана */
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: var(--card); padding: 8px 12px; z-index: 10; }
+
+/* ===== Бүтэц ===== */
+.top {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line);
+}
+main { max-width: 960px; margin: 0 auto; padding: var(--gap); display: grid; gap: var(--gap); }
+section { display: grid; gap: var(--gap); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: var(--gap); }
+
+/* ===== Нэвтрэлт ===== */
+main:focus { outline: none; }
+.who { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-weight: 600; }
+.login { width: 100%; max-width: 420px; margin: 0 auto; }
+.pw { display: flex; gap: 8px; }
+.pw input { flex: 1; min-width: 0; }
+.pw .btn { padding: 10px 14px; white-space: nowrap; }
+.check { display: flex; gap: 10px; align-items: center; min-height: 40px; margin-bottom: 14px; font-weight: 400; }
+.check input { width: 22px; min-height: 22px; }
+.status { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--warn); border-radius: 8px; color: var(--warn); }
+.status:empty { display: none; }
+.status.ok { border-color: var(--brand); color: var(--brand); }
+code { padding: 1px 6px; border-radius: 6px; background: var(--bg); font-size: .85em; }
+input[readonly] { opacity: .8; }
+
+/* ===== Форм ===== */
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+label, legend { font-weight: 600; }
+input, select, textarea {
+  width: 100%; min-height: 44px; padding: 10px 12px; font: inherit;
+  color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+}
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--warn); }
+.hint { margin: 0; font-size: .85rem; color: var(--muted); }
+.err { margin: 0; min-height: 0; font-size: .9rem; color: var(--warn); }
+#preview { max-width: 100%; max-height: 260px; border-radius: 8px; object-fit: contain; }
+
+.btn {
+  min-height: 44px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px;
+}
+.btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.btn.danger { color: var(--warn); border-color: var(--warn); }
+.btn:disabled { opacity: .6; cursor: progress; }
+
+/* ===== Жагсаалт, картууд ===== */
+.chips, .list { list-style: none; margin: 0; padding: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 6px 14px; border: 1px solid var(--brand); border-radius: 999px; font-weight: 600; }
+.list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.item { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.item img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; background: var(--bg); }
+.meta { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.note { margin: 0; font-size: .9rem; overflow-wrap: anywhere; }
+.empty { color: var(--muted); grid-column: 1 / -1; }
+
+/* Төлөв: өнгөнөөс гадна текст/дүрс-ээр ялгана */
+.badge { width: fit-content; padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.badge.pending { color: var(--wait); }
+.badge.approved { color: var(--brand); }
+.badge.returned { color: var(--warn); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; text-align: center; }
+.stat b { display: block; font-size: 1.6rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.filters label { display: grid; gap: 4px; min-width: 140px; flex: 1; }
+
+/* ===== Шалгалтын цонх ===== */
+dialog { width: min(560px, 94vw); max-height: 94vh; padding: 0; border: 0; border-radius: var(--r); background: var(--card); color: var(--ink); }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.dlg { padding: var(--gap); display: grid; gap: 12px; }
+#rv-img { width: 100%; max-height: 50vh; object-fit: contain; border-radius: 8px; background: var(--bg); }
+fieldset { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+fieldset label, .check { display: flex; gap: 10px; align-items: center; min-height: 40px; font-weight: 400; }
+fieldset input { width: 22px; min-height: 22px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ===== Toast ===== */
+#toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 20px); max-width: 92vw;
+  padding: 12px 18px; border-radius: 10px; background: var(--ink); color: var(--bg);
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#toast.bad { background: var(--warn); color: #fff; }
+
+/* ===== Дэлгэцийн хэмжээ ===== */
+@media (max-width: 520px) {
+  .item { grid-template-columns: 76px 1fr; }
+  .item img { width: 76px; height: 76px; }
+  .actions .btn, #submit, #login-btn { flex: 1; }
+  #login-btn { width: 100%; }
+  .stats { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
