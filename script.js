@@ -1,7 +1,7 @@
 "use strict";
 // ⚠ PLACEHOLDER: өөрийн Supabase төслийн утгаар солино (Project Settings → API). Зөвхөн anon (public) key.
-const SUPABASE_URL = "https://YOUR-PROJECT-REF.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR-ANON-PUBLIC-KEY";
+const SUPABASE_URL = "https://rtlppkftyahajuekxlwy.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_zszt4BOM_iNkVP-7zsKfGg_qJYtXcMI";
 
 const BUCKET = "clean-photos";
 const MAX = 6;
