@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="mn">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Ангийн цэвэр байдлын бүртгэл</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Ангийн цэвэр байдлын бүртгэл</h1>
+            <div id="who" hidden>
+                <span id="name"></span>
+                <button id="logout" class="ghost">Гарах</button>
+            </div>
+        </header>
+        <main>
+            <form id="login" class="card">
+                <h2>Нэвтрэх</h2>
+                <p id="msg" role="alert"></p>
+                <label
+                    >И-мэйл
+                    <input
+                        name="email"
+                        type="email"
+                        autocomplete="username"
+                        required
+                /></label>
+                <label
+                    >Нууц үг
+                    <input
+                        name="pass"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                /></label>
+                <button>Нэвтрэх</button>
+            </form>
+            <section id="app" hidden>
+                <form id="send" class="card">
+                    <h2>Цэвэрлэгээний зураг илгээх</h2>
+                    <label
+                        >Танхим
+                        <select name="room">
+                            <option value="">— Сонгох —</option>
+                        </select></label
+                    >
+                    <label
+                        >Зураг (хэд ч сонгож болно)
+                        <input
+                            name="photos"
+                            type="file"
+                            accept="image/*"
+                            multiple
+                    /></label>
+                    <div id="preview" class="thumbs"></div>
+                    <p id="err" role="alert"></p>
+                    <button>Илгээх</button>
+                </form>
+                <div class="card">
+                    <h2 id="title">Миний илгээсэн</h2>
+                    <ul id="list"></ul>
+                </div>
+            </section>
+        </main>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
